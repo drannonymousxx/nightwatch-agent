@@ -21,3 +21,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - name: Verify SonarQube Cloud automatic analysis for this commit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node dist/src/gate.js

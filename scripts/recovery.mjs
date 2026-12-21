@@ -1,16 +1,19 @@
 import assert from "node:assert/strict";
 import { fork, execFileSync } from "node:child_process";
 import { once } from "node:events";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openJournal } from "../dist/src/journal.js";
 
-const [dir, id, mode] = process.argv.slice(2);
+import { gitInfo, siblingWorktree } from "../dist/src/git.js";
+
+const [input, id, mode] = process.argv.slice(2);
+const dir = siblingWorktree(input);
 assert(dir && /^[a-z0-9-]{1,60}$/.test(id ?? ""), "Pass a fresh worktree and a unique run ID");
 const folder = resolve("runs", id);
-const git = (...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" }).trim();
-const revision = git("rev-parse", "HEAD");
+
+const revision = gitInfo(dir, "revision");
 const identity = JSON.stringify([resolve(dir), revision]);
 
 async function child() {
@@ -33,7 +36,7 @@ async function child() {
 }
 
 async function trial(phase) {
-  const proc = fork(fileURLToPath(import.meta.url), [dir, id, phase], { windowsHide: true });
+  const proc = fork(fileURLToPath(import.meta.url), [input, id, phase], { windowsHide: true });
   const timer = setTimeout(() => proc.kill("SIGKILL"), 360000);
   let message;
   proc.once("message", (value) => {
@@ -49,7 +52,8 @@ async function trial(phase) {
 }
 
 async function parent() {
-  assert.equal(git("status", "--porcelain"), "");
+  const config = () => JSON.parse(readFileSync(resolve(dir, "sample/backoff.json"), "utf8"));
+  assert.deepEqual(config(), { baseMs: 1000, capMs: 500, attempts: 4 });
   mkdirSync(folder);
   const stopped = await trial("interrupt");
   console.log(stopped);
@@ -64,7 +68,8 @@ async function parent() {
     assert.equal(rows[2].pid, restarted.pid);
   }
   assert.deepEqual(events.filter(e => e.stage === "sonar-1").map(e => e.status), ["started", "started", "failed"]);
-  assert.equal(git("diff", "--name-only"), "sample/backoff.json");
+  assert.deepEqual(config(), { baseMs: 1000, capMs: 8000, attempts: 4 });
+  assert.equal(gitInfo(dir, "revision"), revision);
   const test = execFileSync(process.execPath, ["sample/check.mjs"], { cwd: dir, encoding: "utf8" }).trim();
   const evidence = { revision, stopped, restarted, events, test, repeatedCompletedStages: 0, cloudAnalysis: "not attempted" };
   writeFileSync(resolve(folder, "recovery.json"), JSON.stringify(evidence, null, 2)+"\n", {flag:"wx"});

@@ -1,6 +1,6 @@
 # NightWatch
 
-NightWatch investigates a failed CI check and proposes a narrowly scoped repair on a separate Git branch. It never merges the patch. This development checkpoint handles one intentionally broken sample retry policy. Cloud verification and unattended scheduling are pending.
+NightWatch investigates a failed CI check and proposes a narrowly scoped repair on a separate Git branch. It never merges the patch. This development checkpoint handles one intentionally broken sample retry policy. Main uses automatic SonarQube Cloud analysis. Candidate verification and unattended scheduling are pending.
 
 ## Try the team
 
@@ -34,10 +34,16 @@ SQLite records the Omega team as one step and checkpoints candidate generation, 
 - [Live repair and blocked cloud check](docs/evidence/tirion/repair.jsonl)
 - [Process interruption and restart](docs/evidence/recovery/pull-the-plug.json)
 
-No qualifying run or SonarQube pass is claimed. See the [evidence checklist](docs/EVIDENCE_CHECKLIST.md).
+No qualifying run is claimed. See the [evidence checklist](docs/EVIDENCE_CHECKLIST.md).
 
 ## AI disclosure
 
 Tirion generated the team, pipeline, sample, repair worker, journal and associated tests through headless source responses. OpenAI Codex supervised setup, applied the sources, reviewed and adjusted integration and safety checks, wrote the recovery harness and documentation, and ran validation. The live agents and repair worker use Tirion with the configured model provider.
 
 [MIT license](LICENSE)
+
+## Quality gate
+
+[SonarQube Cloud on main](https://sonarcloud.io/summary/overall?id=drannonymousxx_nightwatch-agent&branch=main) analyzes pushes through the GitHub integration. The read-only checks workflow builds and tests first, then looks up the exact push SHA and requests the gate for that analysis ID. Only OK passes. No scanner token or second scanner is needed. Automatic analysis does not upload test coverage.
+
+See the [original findings](docs/evidence/sonar/before.json) and [Omega investigation](docs/evidence/sonar/triage.json). The CLI and recovery test read validated worktree metadata without passing paths to Git. Use a fresh linked sibling worktree with a loose branch ref and a simple name like ../trial-01. Packed refs are unsupported. The worker expects Git in the standard Windows Program Files location or /usr/bin/git.

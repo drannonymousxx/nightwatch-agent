@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { gitExecutable } from "./git.js";
 import { randomUUID } from "node:crypto";
 import { lstat, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -30,7 +31,7 @@ async function guard(root: string) {
     throw new Error("Isolated worktree required");
   await regular(join(root, ".git"));
   const git = async (...args: string[]) =>
-    (await run("git", args, { ...options, cwd: root, env: environment() })).stdout.trim();
+    (await run(gitExecutable, args, { ...options, cwd: root, env: environment() })).stdout.trim();
   const metadata = await git("rev-parse", "--absolute-git-dir");
   const common = resolve(root, await git("rev-parse", "--git-common-dir"));
   if (

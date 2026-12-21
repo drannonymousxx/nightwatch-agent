@@ -1,6 +1,6 @@
 import { normalize, runPipeline, type Operations } from "./pipeline.js";
 import { openJournal } from "./journal.js";
-import { execFileSync } from "node:child_process";
+import { gitInfo, siblingWorktree } from "./git.js";
 import { resolve } from "node:path";
 import { operations } from "./worker.js";
 
@@ -8,9 +8,9 @@ const emit = (event: object) => console.log(JSON.stringify({at: new Date().toISO
 const clean = (text: string) => text.replace(/[^\x20-\x7e]/g, " ").slice(0, 300);
 
 async function main() {
-  const dir = process.argv[2];
+  const dir = siblingWorktree(process.argv[2] ?? "");
   if (!dir || process.argv.length !== 3) throw new Error("Expected one worktree");
-  const revision = execFileSync("git", ["-C", dir, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const revision = gitInfo(dir, "revision");
   const job = process.env.NIGHTWATCH_JOB;
   if (!job || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(job)) throw new Error("Invalid job ID");
   const journal = openJournal(resolve("runs", job), JSON.stringify([resolve(dir), revision]));

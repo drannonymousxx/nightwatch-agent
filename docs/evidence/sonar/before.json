@@ -1,0 +1,113 @@
+{
+  "measures": [
+    {
+      "metric": "bugs",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "code_smells",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "security_rating",
+      "value": "3.0",
+      "bestValue": false
+    },
+    {
+      "metric": "ncloc",
+      "value": "1259"
+    },
+    {
+      "metric": "vulnerabilities",
+      "value": "3",
+      "bestValue": false
+    }
+  ],
+  "issues": [
+    {
+      "key": "AaKaRzzsr3C4QNlF5f7P",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "drannonymousxx_nightwatch-agent:scripts/recovery.mjs",
+      "line": 12,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "flows": []
+    },
+    {
+      "key": "AaKaRzydr3C4QNlF5f7N",
+      "rule": "typescript:S4036",
+      "severity": "MINOR",
+      "component": "drannonymousxx_nightwatch-agent:src/repair.ts",
+      "line": 13,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "flows": []
+    },
+    {
+      "key": "AaKaRzydr3C4QNlF5f7O",
+      "rule": "tssecurity:S8705",
+      "severity": "MAJOR",
+      "component": "drannonymousxx_nightwatch-agent:src/repair.ts",
+      "line": 13,
+      "message": "Command Argument Injection via faulty LLM-supplied CLI arguments",
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "drannonymousxx_nightwatch-agent:src/repair.ts",
+              "textRange": {
+                "startLine": 13,
+                "endLine": 13,
+                "startOffset": 19,
+                "endOffset": 31
+              },
+              "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+            },
+            {
+              "component": "drannonymousxx_nightwatch-agent:src/repair.ts",
+              "textRange": {
+                "startLine": 13,
+                "endLine": 13,
+                "startOffset": 46,
+                "endOffset": 49
+              },
+              "msg": "A malicious value was previously assigned to field ‘dir’"
+            },
+            {
+              "component": "drannonymousxx_nightwatch-agent:src/repair.ts",
+              "textRange": {
+                "startLine": 11,
+                "endLine": 11,
+                "startOffset": 8,
+                "endOffset": 11
+              },
+              "msg": "A malicious value can be assigned to field ‘dir’"
+            },
+            {
+              "component": "drannonymousxx_nightwatch-agent:src/repair.ts",
+              "textRange": {
+                "startLine": 11,
+                "endLine": 11,
+                "startOffset": 27,
+                "endOffset": 28
+              },
+              "msg": "Source: an llm can pass malicious data through command-line arguments"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gate": {
+    "status": "NONE",
+    "conditions": [],
+    "periods": []
+  },
+  "project": "https://sonarcloud.io/summary/overall?id=drannonymousxx_nightwatch-agent&branch=main",
+  "analysis": {
+    "date": "2026-12-21T20:24:33+0000",
+    "key": "e5fe77ab-d71c-4ce4-8c8a-711b47b17709",
+    "revision": "50a906f7719885544cd1499f53037a66bc63ff6b"
+  }
+}
