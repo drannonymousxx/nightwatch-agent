@@ -29,7 +29,7 @@ async function child() {
   });
   ops.step = journal.step;
   const outcome = await runPipeline(ops).finally(journal.close);
-  assert.equal(mode, "resume");
+  if (mode !== "resume") throw new Error("Interrupted trial failed before barrier at " + outcome.stage);
   assert.equal(outcome.stage, "sonar-1");
   assert.equal(outcome.status, "failed");
   process.send(outcome);

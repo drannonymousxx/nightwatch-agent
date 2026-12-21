@@ -1,6 +1,6 @@
 # NightWatch
 
-NightWatch investigates a failed CI check and proposes a narrowly scoped repair on a separate Git branch. It never merges the patch. This development checkpoint handles one intentionally broken sample retry policy. Main uses automatic SonarQube Cloud analysis. Candidate verification and unattended scheduling are pending.
+NightWatch investigates a failed CI check and proposes a narrowly scoped repair on a separate Git branch. It never merges the patch. The current workload is one intentionally broken deployment retry policy. After repair, the crew monitors the working copy, the draft PR, main and SonarQube Cloud for regressions.
 
 ## Try the team
 
@@ -9,6 +9,25 @@ Use Node.js 24, npm, Git and an authenticated Tirion CLI. Set TIRION_BIN to the 
 - `npm ci`, then `npm run typecheck`, `npm run lint` and `npm test` for local checks.
 - `npm run smoke` runs two real Omega agents through Tirion with a sample diagnostic. This consumes model quota.
 - `node sample/check.mjs` intentionally exits 1 on main. A cap of 500 ms violates the 8,000 ms policy. The repair is isolated from main.
+
+## Run a rehearsal on Windows
+
+Use a full clone on main with a clean working tree. Build first with `npm ci --ignore-scripts` and `npm run build`. Authenticate with `tirion auth login --setup` and set `$env:TIRION_BIN` to your Tirion executable. The Windows launcher also recognizes a sibling tools/tirion installation.
+
+```powershell
+.\scripts\shift.ps1 -Mode rehearsal
+```
+
+The launcher checks public main and its analysis, creates a new sibling worktree from the [original review base](https://github.com/drannonymousxx/nightwatch-agent/commit/5a66e081a75b347ac209b58c4d396dd80e2e71d8) and requests wakefulness only for this process. Keep the lid open. The rehearsal makes three fresh inspections over two minutes after the repair and two Omega assessments. Inspect the run directory printed by the launcher.
+
+| Artifact | What to inspect |
+| --- | --- |
+| `events.jsonl` | UTC observations, main revision, gate, issue count and assessments |
+| `stages.jsonl` | Local and cloud checks, candidate revision and repair attempts |
+| `morning-report.md` | Repair totals, attempt history, inspections and operator action |
+| `journal.sqlite` | Private recovery data. Never publish this file. |
+
+The qualifying schedule calls for 20 inspections over 370 minutes after the initial repair. Omega assesses the first snapshot, six hourly observations and the last snapshot. At most 12 single-request Tirion invocations are planned, including two possible repair attempts. Provider limits, transient API failures or a late inspection can fail a shift. A broken unattended window needs a fresh run. See the [preflight](OFFICIAL_RUN_CHECKLIST.md).
 
 ## Reproduce a hard stop
 
@@ -27,12 +46,32 @@ Omega 1.9.0 runs Scout and Investigator with a previous-output handoff. A Tirion
 
 SQLite records the Omega team as one step and checkpoints candidate generation, apply, test and verification separately. Interrupted non-idempotent operations require human review. This is single-machine recovery. Use a trusted worktree without concurrent edits. The journal is local and uses the experimental Node SQLite API.
 
+## Verification boundary
+
+```mermaid
+flowchart LR
+  A[Reproduce] --> B[Omega Scout]
+  B --> C[Omega Investigator]
+  C --> D[Tirion proposal]
+  D --> E[Validate and apply]
+  E --> F[Local policy test]
+  F --> G[Match GitHub PR and Sonar revision]
+  G --> H[Monitor and report]
+  F -->|Bounded feedback| D
+  G -->|Bounded feedback| D
+```
+
+[Draft PR #1](https://github.com/drannonymousxx/nightwatch-agent/pull/1) contains the original Tirion correction. The verifier requires the expected branch and base, one changed regular file, byte-for-byte matching content at the immutable revision and an OK gate for that PR SHA. Different proposals need a separate human-reviewed branch. The sample check enforces JSON semantics. Sonar checks the repository and PR, without deciding whether a retry cap is correct. The crew neither publishes arbitrary model output nor merges PRs.
+
 ## Evidence
 
 - [Tirion plan](docs/evidence/tirion/plan.json) and [source generation receipt](docs/evidence/tirion/team.json)
 - [Live Omega handoff on sample input](docs/evidence/omega/sample-handoff.json)
 - [Live repair and blocked cloud check](docs/evidence/tirion/repair.jsonl)
 - [Process interruption and restart](docs/evidence/recovery/pull-the-plug.json)
+
+- [Verified candidate](docs/evidence/sonar/verified-candidate.jsonl)
+- [Failed security gate and Omega diagnosis](docs/evidence/sonar/failed-review.json), [Tirion correction](docs/evidence/tirion/directBytes.json) and [passing follow-up](docs/evidence/sonar/repaired-review.json)
 
 No qualifying run is claimed. See the [evidence checklist](docs/EVIDENCE_CHECKLIST.md).
 
