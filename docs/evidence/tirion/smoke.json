@@ -1,0 +1,28 @@
+{
+  "raw_sha256": "DDDB2B42514485168E30D44EE8B8187C4FB7B2426B2A9DF626ECCBE4B5142F21",
+  "result": {
+    "outcome": {
+      "status": "completed"
+    },
+    "exit_code": 0,
+    "final_text": "NIGHTWATCH_OK",
+    "tools": {
+      "calls": 0,
+      "successes": 0,
+      "errors": 0,
+      "denials": 0
+    },
+    "provider": "openai_codex",
+    "effective_model": "gpt-6.3-astra",
+    "model_steps": 1,
+    "approval_bypass": false,
+    "sandbox_degraded": false
+  },
+  "invocation": {
+    "exit": 0,
+    "finished": "2026-12-21T18:35:14.3913131Z",
+    "prompt": "Reply only with NIGHTWATCH_OK. Do not use tools or access files.",
+    "started": "2026-12-21T18:34:59.2648917Z",
+    "version": "tirion 0.5.0.983+a793bae22837"
+  }
+}
