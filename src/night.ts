@@ -17,6 +17,7 @@ import { gitInfo, siblingWorktree } from "./git.js";
 import { openJournal } from "./journal.js";
 import { runPipeline } from "./pipeline.js";
 import { verifyReview } from "./review.js";
+import { morningReport } from "./report.js";
 import { runShift, type ShiftDeps } from "./shift.js";
 import { operations } from "./worker.js";
 
@@ -182,12 +183,8 @@ async function main() {
 			assess,
 			async repair() {
 				stage("pipeline", "started");
-				const { status, attempts, stage: last } = await runPipeline(ops);
-				stage(
-					/^[a-z0-9_-]{1,40}$/i.test(last) ? last : "pipeline",
-					status,
-					status === "verified",
-				);
+				const { status, attempts } = await runPipeline(ops);
+				stage("final", status, status === "verified");
 				const summaries = {
 					verified: "Repair verified",
 					skipped: "Repair skipped",
@@ -216,6 +213,17 @@ async function main() {
 		if (!(await runShift(deps))) process.exitCode = 1;
 	} finally {
 		journal.close();
+		const read = (file: string) =>
+			readFileSync(join(run, file), "utf8")
+				.trim()
+				.split("\n")
+				.filter(Boolean)
+				.map((line) => JSON.parse(line));
+		const report = morningReport(read("events.jsonl"), read("stages.jsonl"));
+		appendFileSync(join(run, "morning-report.md"), report, {
+			flag: "wx",
+			mode: 0o600,
+		});
 	}
 }
 

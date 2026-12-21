@@ -1,0 +1,103 @@
+{
+  "gate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "periods": [
+      {
+        "index": 1,
+        "mode": "previous_version",
+        "date": "2026-12-21T20:24:33+0000"
+      }
+    ],
+    "ignoredConditions": false
+  },
+  "measures": [
+    {
+      "metric": "alert_status",
+      "value": "OK"
+    },
+    {
+      "metric": "bugs",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "code_smells",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "security_rating",
+      "value": "1.0",
+      "bestValue": true
+    },
+    {
+      "metric": "ncloc",
+      "value": "1864"
+    },
+    {
+      "metric": "vulnerabilities",
+      "value": "0",
+      "bestValue": true
+    }
+  ],
+  "assignment": {
+    "id": 9,
+    "name": "Sonar way",
+    "default": true
+  },
+  "project": "https://sonarcloud.io/summary/overall?id=drannonymousxx_nightwatch-agent&branch=main",
+  "hotspots": 0,
+  "ci": {
+    "html_url": "https://github.com/drannonymousxx/nightwatch-agent/actions/runs/50895593104",
+    "conclusion": "success",
+    "head_sha": "fd26d574ec108662769fa7de191dfcbf74b925f0"
+  },
+  "open": 0,
+  "analysis": {
+    "date": "2026-12-21T20:47:56+0000",
+    "key": "edceab8f-40be-4398-b783-9eb5380157e9",
+    "revision": "fd26d574ec108662769fa7de191dfcbf74b925f0"
+  }
+}
