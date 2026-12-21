@@ -1,0 +1,7 @@
+{"at":"2026-12-21T18:56:10.609Z","stage":"scout","status":"completed","ok":false,"detail":"Retry policy: capMs must equal 8000 for deployment retries."}
+{"at":"2026-12-21T18:56:49.075Z","stage":"investigate","status":"completed","triage":"Task ID: backoff Failing stage: sample-ci Command: node sample/check.mjs Exit code: 1 Observed symptom: Deployment retry policy validation failed. Likely failure category: Retry configuration mismatch.  Diagnostic evidence for Investigator:  Retry policy: capMs must equal 8000 for deployment retries","diagnosis":"Task ID: backoff  Likely cause (hypothesis): The deployment retry policy s capMs value is missing or differs from the required 8000 ms.  Supporting evidence (facts): The sample-ci stage failed with exit code 1 while running node sample/check.mjs. The diagnostic states,  Retry policy: capMs must equa"}
+{"at":"2026-12-21T18:57:07.186Z","stage":"repair-1","status":"completed","candidate":"{\n  \"baseMs\": 1000,\n  \"capMs\": 8000,\n  \"attempts\": 4\n}\n"}
+{"at":"2026-12-21T18:57:09.934Z","stage":"apply-1","status":"completed"}
+{"at":"2026-12-21T18:57:11.338Z","stage":"test-1","status":"completed","ok":true,"detail":"Retry policy check passed"}
+{"at":"2026-12-21T18:57:11.339Z","stage":"sonar-1","status":"blocked"}
+{"at":"2026-12-21T18:57:11.339Z","status":"blocked","stage":"sonar-1","attempts":1,"reason":"Sonar not configured"}
