@@ -1,0 +1,73 @@
+{
+  "issues": {
+    "rule": "typescript:S4790",
+    "key": "AaKaVs7c35fOjAPFU63s",
+    "line": 46,
+    "component": "drannonymousxx_nightwatch-agent:src/review.ts",
+    "message": "Make sure this weak hash algorithm is not used in a sensitive context here."
+  },
+  "ci": "https://github.com/drannonymousxx/nightwatch-agent/actions/runs/50894363509",
+  "analysis": {
+    "revision": "389b82a678708dee9bfeaf05b76834f2971b5f8e",
+    "date": "2026-12-21T20:41:32+0000",
+    "key": "3747dda3-7297-4e23-bb5e-1a529713890d"
+  },
+  "omega": {
+    "triage": "Task ID: sonar-389b82a\nFailing stage: GitHub CI SonarQube gate\nCommand: node dist/src/gate.js\nExit code: 1\n\nObserved symptom: Gate ERROR new_security_rating=4, threshold=1.\n\nLikely failure category: Static analysis security quality gate failure (weak hash algorithm usage).\n\nDiagnostic evidence for Investigator:\nRule: typescript:S4790\nComponent: drannonymousxx_nightwatch-agent:src/review.ts\nLine: 46\nMessage: \"Make sure this weak hash algorithm is not used in a sensitive context here.\"\n\nSensitive-context usage is not confirmed by the supplied evidence.",
+    "handoff": "Task ID: sonar-389b82a\nFailing stage: GitHub CI SonarQube gate\nCommand: node dist/src/gate.js\nExit code: 1\n\nObserved symptom: Gate ERROR new_security_rating=4, threshold=1.\n\nLikely failure category: Static analysis security quality gate failure (weak hash algorithm usage).\n\nDiagnostic evidence for Investigator:\nRule: typescript:S4790\nComponent: drannonymousxx_nightwatch-agent:src/review.ts\nLine: 46\nMessage: \"Make sure this weak hash algorithm is not used in a sensitive context here.\"\n\nSensitive-context usage is not confirmed by the supplied evidence.",
+    "diagnosis": "Task ID: sonar-389b82a\n\nFacts: The GitHub CI SonarQube gate failed with exit code 1 because new_security_rating=4 exceeded the required threshold of 1. SonarQube flagged weak hash algorithm usage under rule typescript:S4790 at src/review.ts:46.\n\nLikely cause (hypothesis): The flagged weak hash usage may be contributing to the security gate failure. However, neither its use in a sensitive context nor its direct impact on the security rating is confirmed.\n\nRecommended verification: Review the SonarQube new-code security findings to confirm which issue caused the rating of 4 and whether the flagged hash is used in a security-sensitive context."
+  },
+  "gate": {
+    "status": "ERROR",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "4"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "periods": [
+      {
+        "index": 1,
+        "mode": "previous_version",
+        "date": "2026-12-21T20:24:33+0000"
+      }
+    ],
+    "ignoredConditions": false
+  }
+}

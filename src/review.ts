@@ -1,11 +1,10 @@
-import { createHash } from "node:crypto";
-
 const github = "https://api.github.com/repos/drannonymousxx/nightwatch-agent";
 const sonar = "https://sonarcloud.io/api";
 const project = "drannonymousxx_nightwatch-agent";
 const branch = "nightwatch/policy-review";
 const file = "sample/backoff.json";
 const hex = /^[0-9a-f]{40}$/i;
+const maxBytes = 1024 * 1024;
 
 function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
@@ -17,6 +16,29 @@ function rows(value: unknown): Record<string, unknown>[] {
   return value.map(object);
 }
 
+function matchesContent(
+  contents: Record<string, unknown>,
+  blob: string,
+  candidate: string,
+): boolean {
+  const { content, encoding, size, sha } = contents;
+  if (
+    contents.type !== "file" || contents.path !== file || sha !== blob ||
+    encoding !== "base64" || typeof content !== "string" ||
+    typeof size !== "number" || !Number.isSafeInteger(size) ||
+    size < 0 || size > maxBytes || size !== Buffer.byteLength(candidate, "utf8")
+  ) return false;
+
+  const encodedLength = 4 * Math.ceil(size / 3);
+  if (content.length > encodedLength + 2 * Math.ceil(encodedLength / 60)) return false;
+  const encoded = content.replace(/[\r\n]/g, "");
+  if (encoded.length !== encodedLength) return false;
+
+  const bytes = Buffer.from(encoded, "base64");
+  return bytes.length === size && bytes.toString("base64") === encoded &&
+    bytes.equals(Buffer.from(candidate, "utf8"));
+}
+
 export async function verifyReview(
   base: string,
   candidate: string,
@@ -24,7 +46,7 @@ export async function verifyReview(
 ): Promise<{ ok: boolean; detail: string; revision?: string }> {
   const fail = (detail: string) => ({ ok: false, detail });
   if (!hex.test(base)) return fail("Invalid base revision.");
-  const signal = AbortSignal.timeout(15000);
+  const signal = AbortSignal.timeout(35000);
   async function get(url: string) {
     const response = await transport(url, { method: "GET", redirect: "error", signal });
     if (!response.ok || response.redirected) throw new Error();
@@ -42,12 +64,11 @@ export async function verifyReview(
 
     const comparison = await get(`${github}/compare/${base}...${sha}`);
     const files = rows(comparison.files);
-    const bytes = Buffer.from(candidate, "utf8");
-    const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+    const blob = files[0]?.sha;
     if (
       object(comparison.merge_base_commit).sha !== base || comparison.ahead_by !== 1 ||
       files.length !== 1 || files[0]?.filename !== file ||
-      files[0]?.status !== "modified" || files[0]?.sha !== blob
+      files[0]?.status !== "modified" || typeof blob !== "string" || !hex.test(blob)
     ) return fail("Review revision or candidate content mismatch.");
 
     for (const revision of [base, sha]) {
@@ -58,6 +79,11 @@ export async function verifyReview(
         tree.truncated !== false || entries.length !== 1 || entry?.type !== "blob" ||
         entry.mode !== "100644" || (revision === sha && entry.sha !== blob)
       ) return fail("Review file mode or tree mismatch.");
+    }
+
+    const contents = await get(`${github}/contents/${file}?ref=${sha}`);
+    if (!matchesContent(contents, blob, candidate)) {
+      return fail("Review revision or candidate content mismatch.");
     }
 
     const analysis = await get(`${sonar}/project_pull_requests/list?project=${project}`);

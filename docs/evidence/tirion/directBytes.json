@@ -1,0 +1,18 @@
+{
+  "source_sha256": "BD721711DB6648C89122E66A4BC2A3CB9F07A2BCCDA9C74101172A2DB5287498",
+  "started": "2026-12-21T20:44:48.9524981Z",
+  "exit": 0,
+  "version": "tirion 0.5.0.983+a793bae22837",
+  "files": [
+    "=== src/review.ts ===",
+    "=== tests/review.test.ts ==="
+  ],
+  "model": "gpt-6.3-astra",
+  "finished": "2026-12-21T20:46:04.1699521Z",
+  "note": "Tirion generated complete sources. Codex applied them and reviewed for integration. Hashes describe the original response before review edits.",
+  "raw_sha256": "E97E232783EC3FC666C6B022A7E6151D622AFB0528BBB162FF8FF0EEE7B9310B",
+  "model_steps": 1,
+  "status": "completed",
+  "mode": "build",
+  "provider": "openai_codex"
+}
