@@ -1,6 +1,8 @@
 import { normalize, runPipeline, type Operations } from "./pipeline.js";
 import { openJournal } from "./journal.js";
 import { gitInfo, siblingWorktree } from "./git.js";
+import { verifyReview } from "./review.js";
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { operations } from "./worker.js";
 
@@ -14,10 +16,11 @@ async function main() {
   const job = process.env.NIGHTWATCH_JOB;
   if (!job || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(job)) throw new Error("Invalid job ID");
   const journal = openJournal(resolve("runs", job), JSON.stringify([resolve(dir), revision]));
-  let blocked = false;
+
   const ops = operations(dir, async () => {
-    blocked = true;
-    throw new Error("Sonar not configured");
+    const text = await readFile(resolve(dir, "sample/backoff.json"), "utf8");
+    if (gitInfo(dir, "revision") !== revision || normalize(text) !== text) throw new Error("Candidate drift");
+    return verifyReview(revision, text);
   });
   const step: NonNullable<Operations["step"]> = async (stage, action) => {
     try {
@@ -33,22 +36,22 @@ async function main() {
       } else if (result && typeof result === "object") {
         for (const [key, value] of Object.entries(result)) {
           if (key === "ok" && typeof value === "boolean") event.ok = value;
-          if (/^(triage|diagnosis|summary|detail|reason|category)$/.test(key) &&
+          if (/^(triage|diagnosis|summary|detail|reason|category|revision)$/.test(key) &&
             typeof value === "string") event[key] = clean(value);
         }
       }
       emit(event);
       return result;
     } catch {
-      emit({ stage, status: blocked ? "blocked" : "failed" });
-      throw new Error(blocked ? "Sonar not configured" : "Stage failed");
+      emit({ stage, status: "failed" });
+      throw new Error("Stage failed");
     }
   };
   ops.step = step;
   const outcome = await runPipeline(ops).finally(journal.close);
-  emit({ status: blocked ? "blocked" : outcome.status, stage: outcome.stage,
-    attempts: outcome.attempts, ...(blocked ? { reason: "Sonar not configured" } : {}) });
-  process.exitCode = 1;
+  emit({ status: outcome.status, stage: outcome.stage,
+    attempts: outcome.attempts, summary: outcome.summary });
+  process.exitCode = outcome.status === "failed" ? 1 : 0;
 }
 
 main().catch(() => {
