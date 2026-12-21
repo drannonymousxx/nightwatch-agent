@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env*
+!.env.example
+*.log
+*.pem
+*.key
+*.pfx
+*.tsbuildinfo
+.scannerwork/
+.omega/
+.tirion/
+runs/
+.npmrc
+secrets/
