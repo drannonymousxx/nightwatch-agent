@@ -1,0 +1,20 @@
+{
+  "files": [
+    "=== src/pipeline.ts ===",
+    "=== tests/pipeline.test.ts ===",
+    "=== sample/backoff.json ===",
+    "=== sample/check.mjs ==="
+  ],
+  "version": "tirion 0.5.0.983+a793bae22837",
+  "note": "Tirion generated complete sources. Codex applied them and reviewed for integration. Hashes describe the original response before review edits.",
+  "model": "gpt-6.3-astra",
+  "provider": "openai_codex",
+  "finished": "2026-12-21T18:51:10.0978584Z",
+  "started": "2026-12-21T18:49:45.38048Z",
+  "status": "completed",
+  "model_steps": 1,
+  "source_sha256": "D9F82A7C7409C0646A6908737C025C2A2BE33329762AAC88AB061A8B14B4CF60",
+  "mode": "ask",
+  "exit": 0,
+  "raw_sha256": "65C2BE1CCBB57AC6B05BB51540AC22F002AB3865D5ED5DAE6DE007EDA194295E"
+}

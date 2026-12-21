@@ -1,0 +1,5 @@
+{
+  "baseMs": 1000,
+  "capMs": 500,
+  "attempts": 4
+}
