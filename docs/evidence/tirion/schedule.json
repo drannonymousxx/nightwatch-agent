@@ -1,0 +1,18 @@
+{
+  "finished": "2026-12-21T20:42:59.5853052Z",
+  "version": "tirion 0.5.0.983+a793bae22837",
+  "status": "completed",
+  "note": "Tirion generated complete sources. Codex applied them and reviewed for integration. Hashes describe the original response before review edits.",
+  "mode": "build",
+  "exit": 0,
+  "raw_sha256": "93848C488FD833BB638AE30FF809F68253E6181DB105B64EDC2909E9B5E8D989",
+  "source_sha256": "454B153818166299CAAB73F84757E840211C0F0A61A47C266CEA8D2BE9E146D6",
+  "model": "gpt-6.3-astra",
+  "model_steps": 1,
+  "files": [
+    "=== src/shift.ts ===",
+    "=== tests/shift.test.ts ==="
+  ],
+  "started": "2026-12-21T20:41:56.7371427Z",
+  "provider": "openai_codex"
+}

@@ -1,3 +1,4 @@
+import { environment } from "./environment.js";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import {
@@ -213,6 +214,7 @@ export const tirionReasoner: Reasoner = async (request) => {
     const result = await execFileAsync(executable, args, {
       encoding: "utf8",
       shell: false,
+      env: environment(),
       windowsHide: true,
       timeout: 100_000,
       maxBuffer: MAX_PROCESS_OUTPUT,
