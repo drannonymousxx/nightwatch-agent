@@ -1,19 +1,43 @@
 # NightWatch
 
-An overnight CI maintenance crew for repositories you control.
+NightWatch investigates a failed CI check and proposes a narrowly scoped repair on a separate Git branch. It never merges the patch. This development checkpoint handles one intentionally broken sample retry policy. Cloud verification and unattended scheduling are pending.
 
-## Development status
+## Try the team
 
-Bootstrap only. The planned Omega workflow will investigate failing tests, delegate bounded repairs to Tirion and record test and SonarQube results for morning review. No qualifying run or quality gate result yet.
+Use Node.js 24, npm, Git and an authenticated Tirion CLI. Set TIRION_BIN to the absolute executable path if it is outside PATH. Use a trusted checkout and run commands from its root.
 
-## Local checks
+- `npm ci`, then `npm run typecheck`, `npm run lint` and `npm test` for local checks.
+- `npm run smoke` runs two real Omega agents through Tirion with a sample diagnostic. This consumes model quota.
+- `node sample/check.mjs` intentionally exits 1 on main. A cap of 500 ms violates the 8,000 ms policy. The repair is isolated from main.
 
-Use Node.js 22.18+ and npm. Run `npm ci`, `npm run typecheck` and `npm run build`. The initial build checks package metadata only.
+## Reproduce a hard stop
 
-## Tool disclosure
+After building with `npm run build`, use a fresh branch, sibling directory and job ID for each trial. This test calls the live model for triage, investigation and repair. A malformed candidate can cause a second repair request.
 
-OpenAI Codex assisted with rules research, environment checks and repository scaffolding.
+```sh
+git worktree add -b nightwatch/trial-01 ../trial-01 HEAD
+node scripts/recovery.mjs ../trial-01 trial-01
+```
 
-## License
+The parent kills only its own child after the repaired test passes, at a barrier before a cloud request. A new process reopens the SQLite journal and restores completed results. The harness checks both process IDs and stage counts, deliberately leaves the cloud stage unverified and independently checks the patch. Inspect `runs/trial-01/recovery.json` and the sibling worktree. Keep raw journals private.
 
-[MIT](LICENSE)
+## How it works
+
+Omega 1.9.0 runs Scout and Investigator with a previous-output handoff. A Tirion provider uses a single request per reasoning step with tools disabled. The worker asks Tirion for replacement JSON. Schema checks restrict changes to the retry cap. The worker checks repository membership, branch, file types and the sample verifier before replacing the file. The supervisor limits repair to two attempts.
+
+SQLite records the Omega team as one step and checkpoints candidate generation, apply, test and verification separately. Interrupted non-idempotent operations require human review. This is single-machine recovery. Use a trusted worktree without concurrent edits. The journal is local and uses the experimental Node SQLite API.
+
+## Evidence
+
+- [Tirion plan](docs/evidence/tirion/plan.json) and [source generation receipt](docs/evidence/tirion/team.json)
+- [Live Omega handoff on sample input](docs/evidence/omega/sample-handoff.json)
+- [Live repair and blocked cloud check](docs/evidence/tirion/repair.jsonl)
+- [Process interruption and restart](docs/evidence/recovery/pull-the-plug.json)
+
+No qualifying run or SonarQube pass is claimed. See the [evidence checklist](docs/EVIDENCE_CHECKLIST.md).
+
+## AI disclosure
+
+Tirion generated the team, pipeline, sample, repair worker, journal and associated tests through headless source responses. OpenAI Codex supervised setup, applied the sources, reviewed and adjusted integration and safety checks, wrote the recovery harness and documentation, and ran validation. The live agents and repair worker use Tirion with the configured model provider.
+
+[MIT license](LICENSE)

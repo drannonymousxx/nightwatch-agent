@@ -1,0 +1,140 @@
+{
+  "revision": "831f21ec73d4ce893f074ee16ae2d39d52b2ea55",
+  "stopped": {
+    "phase": "interrupt",
+    "pid": 56288,
+    "exited": "2026-12-21T19:01:56.062Z",
+    "code": null,
+    "signal": "SIGKILL",
+    "message": {
+      "at": "2026-12-21T19:01:56.015Z",
+      "barrier": "before-cloud"
+    }
+  },
+  "restarted": {
+    "phase": "resume",
+    "pid": 24264,
+    "exited": "2026-12-21T19:02:09.725Z",
+    "code": 0,
+    "signal": null,
+    "message": {
+      "status": "failed",
+      "stage": "sonar-1",
+      "attempts": 1,
+      "summary": "sonar-1 raised an error; verification incomplete."
+    }
+  },
+  "events": [
+    {
+      "time": "2026-12-21T19:00:36.681Z",
+      "pid": 56288,
+      "stage": "scout",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-21T19:00:38.176Z",
+      "pid": 56288,
+      "stage": "scout",
+      "status": "completed"
+    },
+    {
+      "time": "2026-12-21T19:00:38.182Z",
+      "pid": 56288,
+      "stage": "investigate",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-21T19:01:27.175Z",
+      "pid": 56288,
+      "stage": "investigate",
+      "status": "completed"
+    },
+    {
+      "time": "2026-12-21T19:01:27.182Z",
+      "pid": 56288,
+      "stage": "repair-1",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-21T19:01:50.976Z",
+      "pid": 56288,
+      "stage": "repair-1",
+      "status": "completed"
+    },
+    {
+      "time": "2026-12-21T19:01:50.982Z",
+      "pid": 56288,
+      "stage": "apply-1",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-21T19:01:54.082Z",
+      "pid": 56288,
+      "stage": "apply-1",
+      "status": "completed"
+    },
+    {
+      "time": "2026-12-21T19:01:54.088Z",
+      "pid": 56288,
+      "stage": "test-1",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-21T19:01:56.005Z",
+      "pid": 56288,
+      "stage": "test-1",
+      "status": "completed"
+    },
+    {
+      "time": "2026-12-21T19:01:56.010Z",
+      "pid": 56288,
+      "stage": "sonar-1",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-21T19:02:09.531Z",
+      "pid": 24264,
+      "stage": "scout",
+      "status": "restored"
+    },
+    {
+      "time": "2026-12-21T19:02:09.545Z",
+      "pid": 24264,
+      "stage": "investigate",
+      "status": "restored"
+    },
+    {
+      "time": "2026-12-21T19:02:09.550Z",
+      "pid": 24264,
+      "stage": "repair-1",
+      "status": "restored"
+    },
+    {
+      "time": "2026-12-21T19:02:09.555Z",
+      "pid": 24264,
+      "stage": "apply-1",
+      "status": "restored"
+    },
+    {
+      "time": "2026-12-21T19:02:09.559Z",
+      "pid": 24264,
+      "stage": "test-1",
+      "status": "restored"
+    },
+    {
+      "time": "2026-12-21T19:02:09.564Z",
+      "pid": 24264,
+      "stage": "sonar-1",
+      "status": "started"
+    },
+    {
+      "time": "2026-12-21T19:02:09.569Z",
+      "pid": 24264,
+      "stage": "sonar-1",
+      "status": "failed"
+    }
+  ],
+  "test": "Retry policy passed. Exponential backoff (ms): 1000, 2000, 4000, 8000",
+  "repeatedCompletedStages": 0,
+  "cloudAnalysis": "not attempted"
+}
