@@ -5,7 +5,7 @@ Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $Mode = $Mode.ToLowerInvariant()
 $base = "5a66e081a75b347ac209b58c4d396dd80e2e71d8"
 $git = Join-Path $env:ProgramFiles "Git\cmd\git.exe"
-$node = (Get-Command node.exe -CommandType Application).Source
+$node = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
 if (-not $env:TIRION_BIN) {
     $env:TIRION_BIN = (Resolve-Path "..\tools\tirion\tirion.exe").Path
 }
