@@ -1,0 +1,38 @@
+{"type":"RUN_STARTED","at":"2026-12-23T11:19:25.788Z","mode":"official","durationMs":22200000}
+{"type":"REPAIR_RESULT","at":"2026-12-23T11:20:24.908Z","status":"verified","attempts":1,"summary":"Repair verified"}
+{"type":"INSPECTION","at":"2026-12-23T11:20:26.980Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T11:20:48.252Z","verdict":"REVIEW","healthy":false}
+{"type":"ASSESSMENT_FAILED","at":"2026-12-23T11:20:48.264Z","reason":"Review required"}
+{"type":"INSPECTION","at":"2026-12-23T11:40:28.555Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T12:00:28.465Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T12:20:29.221Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T12:21:00.649Z","verdict":"REVIEW","healthy":false}
+{"type":"ASSESSMENT_FAILED","at":"2026-12-23T12:21:00.653Z","reason":"Review required"}
+{"type":"INSPECTION","at":"2026-12-23T12:40:28.711Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T13:00:28.393Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T13:20:28.387Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T13:20:52.101Z","verdict":"REVIEW","healthy":false}
+{"type":"ASSESSMENT_FAILED","at":"2026-12-23T13:20:52.105Z","reason":"Review required"}
+{"type":"INSPECTION_FAILED","at":"2026-12-23T13:40:37.096Z","reason":"Inspection threw an error"}
+{"type":"INSPECTION","at":"2026-12-23T14:00:30.118Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T14:20:28.999Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T14:20:50.889Z","verdict":"REVIEW","healthy":false}
+{"type":"ASSESSMENT_FAILED","at":"2026-12-23T14:20:50.893Z","reason":"Review required"}
+{"type":"INSPECTION","at":"2026-12-23T14:40:28.557Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T15:00:28.748Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T15:20:29.375Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T15:20:56.862Z","verdict":"REVIEW","healthy":false}
+{"type":"ASSESSMENT_FAILED","at":"2026-12-23T15:20:56.867Z","reason":"Review required"}
+{"type":"INSPECTION","at":"2026-12-23T15:40:29.253Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T16:00:28.706Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T16:20:29.067Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T16:21:00.513Z","verdict":"REVIEW","healthy":false}
+{"type":"ASSESSMENT_FAILED","at":"2026-12-23T16:21:00.517Z","reason":"Review required"}
+{"type":"INSPECTION","at":"2026-12-23T16:40:28.631Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T17:00:28.412Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T17:20:29.507Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T17:20:55.310Z","verdict":"CLEAR","healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T17:30:29.401Z","head":"0895553846dbf3b767f4af82bf3d578df6bc2b1a","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T17:30:59.160Z","verdict":"REVIEW","healthy":false}
+{"type":"ASSESSMENT_FAILED","at":"2026-12-23T17:30:59.164Z","reason":"Review required"}
+{"type":"RUN_COMPLETED","at":"2026-12-23T17:30:59.167Z","passed":false,"elapsedMs":22293379,"inspections":19,"assessments":8,"failures":8,"maxGapMs":1201740}

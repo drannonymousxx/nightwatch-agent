@@ -2,6 +2,19 @@
 
 NightWatch investigates a failed CI check and proposes a narrowly scoped repair on a separate Git branch. It never merges the patch. The current workload is one intentionally broken deployment retry policy. After repair, the crew monitors the working copy, the draft PR, main and SonarQube Cloud for regressions.
 
+## December 23 official run · 6 h 11 min 33.379 s · REVIEW
+
+[Timestamped run log](runs/published/nw-official-20261223-111851/events.jsonl) · [Stage log](runs/published/nw-official-20261223-111851/stages.jsonl) · [Original Morning Report](runs/published/nw-official-20261223-111851/morning-report.md) · [SHA-256](runs/published/nw-official-20261223-111851/SHA256SUMS)
+
+The worker started at **11:19:25.788 UTC** and reached RUN_COMPLETED at **17:30:59.167 UTC** on December 23, 2026. One process (37840) recorded the stages. The duration covers repair, scheduled monitoring and waits between checks. The logs preserve the original **passed=false** result. Hold the merge.
+
+- Scout reproduced the broken policy. Omega coordinated the investigation and Tirion proposed a repair. The first attempt passed the local test and the Sonar check for [draft PR #1](https://github.com/drannonymousxx/nightwatch-agent/pull/1) at 58b924f7. No repair was retried or skipped.
+- All 19 returned inspections saw main at 08955538, gate OK, zero open issues and successful local and PR checks. At 13:40:37.096 UTC one inspection threw after both local reproduction and PR review completed. The exception detail was not logged. The next inspection succeeded at 14:00:30 UTC. The largest scheduler interval was 1,201,740 ms. Two successful snapshots were about 40 minutes apart across the exception.
+- The Omega monitor called Tirion eight times. Seven REVIEW verdicts on healthy snapshots each counted as an assessment failure. One verdict was CLEAR. REVIEW is an allowed response, though the prompt expected CLEAR on these inputs. The log contains no model explanation. No operator response was required to continue.
+- The [shift policy](src/shift.ts) requires zero failures and all 20 inspections. Seven review flags plus the exception made eight failures and left 19 successful inspections. No scheduler failure was logged. The [monitor implementation](src/night.ts) and the original report separate the verified repair from the failed monitoring verdict.
+
+The [separate hard-stop trial](docs/evidence/recovery/recovery-04.json) killed PID 41008 and restored five completed stages under PID 41980 without repeating them. Its resumed cloud step deliberately failed. The six-hour run was not used for the crash test.
+
 ## Try the team
 
 Use Node.js 24, npm, Git and an authenticated Tirion CLI. Set TIRION_BIN to the absolute executable path if it is outside PATH. Use a trusted checkout and run commands from its root.
@@ -73,7 +86,7 @@ flowchart LR
 - [Verified candidate](docs/evidence/sonar/verified-candidate.jsonl)
 - [Failed security gate and Omega diagnosis](docs/evidence/sonar/failed-review.json), [Tirion correction](docs/evidence/tirion/directBytes.json) and [passing follow-up](docs/evidence/sonar/repaired-review.json)
 
-The [real rehearsal report](docs/evidence/rehearsal/morning-report.md) covers one verified repair, three inspections and two monitoring assessments. [Release checks](docs/evidence/rehearsal/README.md) describe the scope. No qualifying run is claimed. See the [evidence checklist](docs/EVIDENCE_CHECKLIST.md).
+The [real rehearsal report](docs/evidence/rehearsal/morning-report.md) covers one verified repair, three inspections and two monitoring assessments. [Release checks](docs/evidence/rehearsal/README.md) describe the scope. The official run is documented separately above. See the [evidence checklist](docs/EVIDENCE_CHECKLIST.md).
 
 ## AI disclosure
 
