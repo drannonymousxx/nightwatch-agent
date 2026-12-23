@@ -1,0 +1,8 @@
+{"type":"RUN_STARTED","at":"2026-12-23T04:58:34.586Z","mode":"rehearsal","durationMs":120000}
+{"type":"REPAIR_RESULT","at":"2026-12-23T04:59:45.885Z","status":"verified","attempts":1,"summary":"Repair verified"}
+{"type":"INSPECTION","at":"2026-12-23T04:59:48.137Z","head":"cac52c8ec02b4a293d0301d7f85ad37d8e57d7b8","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T05:00:10.501Z","verdict":"CLEAR","healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T05:00:47.686Z","head":"cac52c8ec02b4a293d0301d7f85ad37d8e57d7b8","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"INSPECTION","at":"2026-12-23T05:01:48.102Z","head":"cac52c8ec02b4a293d0301d7f85ad37d8e57d7b8","gate":"OK","open":0,"local":true,"review":true,"healthy":true}
+{"type":"ASSESSMENT","at":"2026-12-23T05:02:16.446Z","verdict":"CLEAR","healthy":true}
+{"type":"RUN_COMPLETED","at":"2026-12-23T05:02:16.454Z","passed":true,"elapsedMs":221869,"inspections":3,"assessments":2,"failures":0,"maxGapMs":60004}

@@ -73,7 +73,7 @@ flowchart LR
 - [Verified candidate](docs/evidence/sonar/verified-candidate.jsonl)
 - [Failed security gate and Omega diagnosis](docs/evidence/sonar/failed-review.json), [Tirion correction](docs/evidence/tirion/directBytes.json) and [passing follow-up](docs/evidence/sonar/repaired-review.json)
 
-No qualifying run is claimed. See the [evidence checklist](docs/EVIDENCE_CHECKLIST.md).
+The [real rehearsal report](docs/evidence/rehearsal/morning-report.md) covers one verified repair, three inspections and two monitoring assessments. [Release checks](docs/evidence/rehearsal/README.md) describe the scope. No qualifying run is claimed. See the [evidence checklist](docs/EVIDENCE_CHECKLIST.md).
 
 ## AI disclosure
 
